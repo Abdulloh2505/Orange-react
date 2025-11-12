@@ -1,35 +1,28 @@
 import React from "react";
 import "../css/app.css";
 import { Box, Button, Container, Stack, Typography } from "@mui/material";import { orange } from "@mui/material/colors";
-import { Link, Route, Switch } from "react-router-dom";
+import { Link, Route, Switch, useLocation } from "react-router-dom";
 import { HomePage } from "./screens/homePage";
 import { ProductsPage } from "./screens/productsPage";
 import { OrdersPage } from "./screens/ordersPage";
 import { UserPage } from "./screens/userPage";
+import { HomeNavbar } from "./components/headers/HomeNavbar";
+import { OtherNavbar } from "./components/headers/OtherNavbar";
+import { Footer } from "./components/footer";
 
 
 function App() {
-  return ( 
-    <div>
-        <nav>
-          <ul>
-              <li>
-              <Link to="/">HomePage</Link>
-            </li>
-            <li>
-              <Link to="/products">ProductsPage</Link>
-            </li>
-            <li>
-              <Link to="/orders">OrdersPage</Link>
-            </li>
-            <li>
-              <Link to="/memeber-page">UserPage</Link>
-            </li>
-          
-          </ul>
-        </nav>
+  const location = useLocation();
+   // location veribilni hosilqildik va natijasi uni reak ruter domni Location degan huki bor ekan
+  // bu hukni natijasi bizga Object buladi,
+  
+  
+  
+  
+   return ( 
+    <>
+      {location.pathname === "/" ? <HomeNavbar/> : <OtherNavbar/>} 
 
-      
         <Switch>
           <Route path="/products">
             <ProductsPage />
@@ -44,11 +37,12 @@ function App() {
             <HomePage />
           </Route>
         </Switch>
-      </div>
+        <Footer />
+      </>
   );
 }
 
-
+// 24: agar biz home page da bulsak bizga home Navbarni kursatadi va Svichni ishidagi tegishli Skring komponentini Rendiring qiladi
 
 
 export default App;
