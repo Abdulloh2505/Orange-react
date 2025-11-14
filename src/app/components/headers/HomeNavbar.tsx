@@ -9,7 +9,8 @@ import { NavLink } from "react-router-dom";
     const authMemeber = null;
     
     
-    return <div className="home-navbar"> 
+    return (
+    <div className="home-navbar"> 
     <Container className="navbar-container">
         <Stack className="menu"
          >
@@ -92,5 +93,6 @@ import { NavLink } from "react-router-dom";
         </Stack>
     </Container>
     </div>
+    );
  }
 
