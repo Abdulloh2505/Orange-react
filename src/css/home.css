@@ -261,3 +261,60 @@
   transform: scale(1.5);
   overflow: hidden;
 }
+
+/** ACTIVE USERS **/
+.homepage .active-users-frame {
+  width: 100%;
+  height: auto;
+  background-color: #f8f8ff;
+  display: flex;
+}
+
+.homepage .main {
+  margin-top: 45px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.homepage .active-users-frame .category-title {
+  font-family: "Roboto Serif";
+  font-size: 36px;
+  font-weight: 600;
+  color: #000;
+  text-align: center;
+}
+
+.homepage .active-users-frame .cards-frame {
+  width: 100%;
+  margin-top: 40px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.homepage .active-users-frame .card {
+  min-width: 200px;
+  min-height: 250px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.homepage .active-users-frame .member-nickname {
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.homepage .active-users-frame .no-data {
+  font-size: 20px;
+  color: #999;
+  text-align: center;
+  margin-top: 20px;
+}
