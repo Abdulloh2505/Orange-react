@@ -12,6 +12,12 @@ import "./css/index.css";
 
 const container = document.getElementById('root')!;
 const root = createRoot(container);
+//REACT => RealDom hamda VertualDomnii bog'lab beruvchi vosita
+//REACT => componentlardan iborat daclorativ xususiyatiga ega SPA quradi
+
+// GLOBAL INTEGRATION >
+// Appni ichidagi ishlatilaydigan  Routing daxldor
+
 
 root.render(
   <React.StrictMode>
