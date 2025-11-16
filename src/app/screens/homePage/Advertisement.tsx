@@ -3,8 +3,6 @@
 
  export default function   Advertisement () {
     return (<div>
-        <Container>
-            Advertisement
-        </Container>
+        <Container>Advertisement</Container>
     </div>);
  }

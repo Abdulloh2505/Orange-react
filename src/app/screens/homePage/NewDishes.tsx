@@ -3,8 +3,6 @@
 
  export default function  NewDishes () {
     return (<div>
-        <Container>
-            NewDishes
-        </Container>
+        <Container>NewDishes</Container>
     </div>);
  }
