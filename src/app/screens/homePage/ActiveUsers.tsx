@@ -31,7 +31,7 @@ export default function ActiveUsers() {
                         />
                       </AspectRatio>
                     </CardOverflow>
-                    <CardOverflow variant="soft">
+                    <CardOverflow variant="plain">
                       <Typography className="member-nickname">{user.memberNick}</Typography>
                     </CardOverflow>
                   </Card>
