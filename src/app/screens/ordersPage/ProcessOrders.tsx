@@ -12,7 +12,7 @@ export default function ProcessOrders() {
                     return (
                         <Box key={index} className={"order-main-box"}>
                             <Box className={"order-box-scroll"}>
-                                {[1, 2].map((ele2, index2) => {
+                                {[1, 2, 3].map((ele2, index2) => {
                                     return (
                                         <Box key={index2} className={"orders-name-price"}>
                                             <img
