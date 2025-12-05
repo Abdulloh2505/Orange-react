@@ -7,7 +7,7 @@ import HomePage from ".";
 
 
  export const retrievePopularDishes = createSelector(
-    selectHomePage, 
+     selectHomePage, 
     (HomePage) => HomePage.popularDishes  );
 
    
