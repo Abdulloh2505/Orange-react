@@ -15,12 +15,12 @@ import React, { useEffect, useState } from "react";
       const [value, setvalue] = useState<boolean>(true);
       
       useEffect(() => {
-    console.log("componentDidMount");//  DATA FETCH
+    console.log("componentDidMount");//  DATA FETCH Yani bu componentlar tugulishi yani yaralishi
           setCount(count + 1);
      
 
            return () => {
-             console.log("componentWillUnmount")
+             console.log("componentWillUnmount") // Component yoq bulishi yaani yakson bulishi
            };
 
         }, [value]);
