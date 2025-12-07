@@ -30,13 +30,16 @@ const popilarDishsRetriever = createSelector(
   const { popularDishes } = useSelector (popilarDishsRetriever);
   // Selector : Store => Data biz saxlagan datani qabul qiladi
 
+
+
+  
+
 useEffect(() => {
    // Backendan =>Datani qabul qilib olamiz
   
    // Slice: Data => Store redaxga borib joylaydi
    
   
-
 }, []);
 
 
