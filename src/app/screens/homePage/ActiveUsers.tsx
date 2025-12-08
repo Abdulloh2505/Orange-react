@@ -4,38 +4,53 @@ import { CssVarsProvider, Typography } from "@mui/joy";
 import CardOverflow from "@mui/joy/CardOverflow";
 import AspectRatio from "@mui/joy/AspectRatio";
 
-const activeUsers = [
-  { memberNick: "Martin", memberImage: "/img/martin.webp", memberName: "Martin" },
-  { memberNick: "Justin", memberImage: "/img/justin.webp", memberName: "Justin" },
-  { memberNick: "Rose", memberImage: "/img/rose.webp", memberName: "Rose" },
-  { memberNick: "Nusret", memberImage: "/img/nusret.webp", memberName: "Nusret" },
-];
+import {  useSelector } from "react-redux";
+import {createSelector} from "reselect";
+import { retrieveTopUsers } from "./selector"
+import { serverApi } from "../../../lib/config";
+import { Member } from "../../../lib/types/member";
+
+
+
+
+const topUsersRetriever = createSelector(
+  retrieveTopUsers,
+  (topUsers) => ({topUsers})
+);
+
+
+
 
 export default function ActiveUsers() {
+  const {topUsers} = useSelector(topUsersRetriever);
   return (
     <div className="active-users-frame">
       <Container>
-        <Stack className="main">
-          <Box className="category-title">Active Users</Box>
-          <Stack className="cards-frame">
+        <Stack className={"main"}>
+          <Box className={"category-title"}>Active Users</Box>
+          <Stack className={"cards-frame"}>
             <CssVarsProvider>
-              {activeUsers.length !== 0 ? (
-                activeUsers.map((user, index) => (
-                  <Card key={index} className="card">
+              {topUsers.length !== 0 ? (
+                topUsers.map((member: Member) => {
+                  const imagePath = `${serverApi}/${member.memberImage}`;
+                    return(
+                  <Card key={member._id} 
+                  variant="outlined"
+                  className="card">
                     <CardOverflow>
-                      <AspectRatio component="div" ratio={1}>
+                      <AspectRatio ratio="1">
                         <img
-                          src={user.memberImage}
-                          alt={user.memberName}
-                          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                          src={imagePath} alt="" 
+                         
                         />
                       </AspectRatio>
                     </CardOverflow>
-                    <CardOverflow variant="plain">
-                      <Typography className="member-nickname">{user.memberNick}</Typography>
+                    <CardOverflow >
+                      <Typography className="member-nickname">{member.memberNick}</Typography>
                     </CardOverflow>
                   </Card>
-                ))
+                  );
+                })
               ) : (
                 <Box className="no-data">No Active Users!</Box>
               )}
