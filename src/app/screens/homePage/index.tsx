@@ -7,27 +7,23 @@ import ActiveUsers from "./ActiveUsers";
 import Events from "./Events";
 import"../../../css/home.css";
 
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
-import {createSelector} from "reselect";
 import { setPopularDishes } from "./slice";
-import { retrievePopularDishes } from "./selector"
 import { Product } from "../../../lib/types/product";
+import ProductService from "../../services/ProductServise";
+import { ProductCollection } from "../../../lib/enums/product.enum";
 
 /**  REDUX SLICE & SELECTOR */
 const actionDispatch = (dispatch: Dispatch) => ({
   setPopularDishes: (data: Product[]) => dispatch(setPopularDishes(data)),
 });
 
-const popilarDishsRetriever = createSelector(
-  retrievePopularDishes,
-  (popularDishes) => ({popularDishes })
-)
+
 
 
  export default function HomePage() {
   const { setPopularDishes } = actionDispatch(useDispatch());
-  const { popularDishes } = useSelector (popilarDishsRetriever);
   // Selector : Store => Data biz saxlagan datani qabul qiladi
 
 
@@ -36,12 +32,22 @@ const popilarDishsRetriever = createSelector(
 
 useEffect(() => {
    // Backendan =>Datani qabul qilib olamiz
-  
    // Slice: Data => Store redaxga borib joylaydi
-   
-  
-}, []);
+   const product = new ProductService();//yangi Objek yaratib oldik bu yerda
+  product.getProducts({
+    page: 1,
+    limit: 4,
+    order: "productViews",
+    productCollection: ProductCollection.DISH,
+  })
+  .then(data => {
+    setPopularDishes(data);
+  })
+  .catch(err => console.log(err));
 
+
+
+}, []);
 
 
   return <div className={"homepage"} > 
