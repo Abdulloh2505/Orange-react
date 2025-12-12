@@ -8,7 +8,7 @@ import { Product } from "./product";
 
  export interface AppRootState {
     homePage: HomePageState;
-    //productsPage: ProductsPageStatte;
+    productsPage: ProductsPageStatte;
  }  
 
 
@@ -21,7 +21,12 @@ import { Product } from "./product";
  
  /** PRODUCTS PAGE **/
   
+export interface ProductsPageStatte {
+   restaurant: Member | null;
+   chosenProduct: Product | null;
+   products: Product [];
 
+}
 
 
   /** ORDERS PAGE **/
