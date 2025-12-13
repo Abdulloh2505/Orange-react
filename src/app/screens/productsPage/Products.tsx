@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { ChangeEvent, useEffect, useState } from "react";
 import { Box, Button, Container, Stack, TextField } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import MonetizationOnIcon from "@mui/icons-material/MonetizationOn";
@@ -13,10 +13,11 @@ import { Dispatch } from "@reduxjs/toolkit";
 import { setProducts } from "./slice";
 import {createSelector} from "reselect";
 import { retrieveProducts } from "./selector"
-import { Product } from "../../../lib/types/product";
+import { Product, ProductInquiry } from "../../../lib/types/product";
 import ProductService from "../../services/ProductServise";
 import { ProductCollection } from "../../../lib/enums/product.enum";
 import { serverApi } from "../../../lib/config";
+import { useHistory } from "react-router-dom";
 
 
 
@@ -39,22 +40,62 @@ export default function Products() {
 
 const {setProducts} = actionDispatch(useDispatch()); 
 const {products} = useSelector(productsRetriever);
- 
-
+const [productSearch, setProductSearch] = useState<ProductInquiry>({
+  page: 1,
+  limit: 8,
+  order: "createdAt",
+  productCollection: ProductCollection.DISH,
+ search: "",
+});
+const [searchText, setSearchText] = useState<string>("");
+const history = useHistory();
 
 
 
 useEffect (() => {
  const product = new ProductService();
- product.getProducts({
-  page: 1,
-  limit: 8,
-  order: "createdAt",
-  productCollection: ProductCollection.DISH,
-
- }).then(data => setProducts(data))
+ product.getProducts(productSearch)
+ .then((data) => setProducts(data))
  .catch((err ) => console.log(err));
-}, []);
+}, [productSearch]);
+
+useEffect(() =>{
+  if(searchText === "") {
+   productSearch.search = "";
+   setProductSearch({...productSearch });
+  }
+}, [searchText]);
+
+/** HANDLERS **/
+
+const searchCollectionHandler = (collection: ProductCollection) => {
+ productSearch.page = 1;
+ productSearch.productCollection = collection;
+ setProductSearch({...productSearch });
+};
+
+const searchOrderHandler = (order: string) => {
+   productSearch.page = 1;
+ productSearch.order = order;
+ setProductSearch({...productSearch });
+
+};
+
+const searchProductHandler = () => {
+productSearch.search = searchText;
+setProductSearch({...productSearch });
+};
+
+const paginationHandler = (e: ChangeEvent<any>, value: number) => {
+  productSearch.page = value;
+  setProductSearch({ ...productSearch })
+  
+};
+
+const chooseDishHandler = (id: string) => {
+ history.push(`/products/${id}`)
+
+}
 
 
   return (
@@ -64,14 +105,26 @@ useEffect (() => {
           <Stack className="avatar-big-box">
             <Box className="category-title">Burak Restaurant</Box>
             <Box className="search-box">
-              <TextField
-                id="outlined-basic"
-                variant="outlined"
-                className="text-field"
-                placeholder="Type here"
+              <input
+                type={"search"}
+                className={"text-field"}
+                name={"singleResearch"}
+                placeholder={"Type here"}
+                value={searchText}
+                onChange={(e) => 
+                  setSearchText(e.target.value)}
+                  onKeyDown={(e) => {
+                  if(e.key === "Enter") searchProductHandler();
+                  }}
+                  
               />
-              <Button variant="contained" className="search-button">
-                Search <SearchIcon className="search-icon" />
+              <Button 
+              variant="contained" 
+              className={"search-button"}
+              endIcon = {<SearchIcon />}
+              onClick={searchProductHandler}
+              >
+                Search
               </Button>
             </Box>
           </Stack>
@@ -80,22 +133,31 @@ useEffect (() => {
             <Stack className="dishes-filter-box">
               <Button
                 variant={"contained"}
-                color={"primary"}
                 className={"order"}
+                color={
+                   productSearch.order === "createdAt" ?  "primary" : "secondary"
+                  }
+                onClick={() => searchOrderHandler("createdAt")}
               >
                 New
               </Button>
               <Button
                 variant={"contained"}
-                color={"secondary"}
                 className={"order"}
+                 color={
+                   productSearch.order === "productPrice" ?  "primary" : "secondary"
+                  }
+                onClick={() => searchOrderHandler("productPrice")}
               >
                 Price
               </Button>
               <Button
                 variant={"contained"}
-                color={"secondary"}
                 className={"order"}
+                 color={
+                   productSearch.order === "productViews" ?  "primary" : "secondary"
+                  }
+                onClick={() => searchOrderHandler("productViews")}
               >
                 views
               </Button>
@@ -105,19 +167,45 @@ useEffect (() => {
           <Stack className="list-category-section">
             <Stack className="product-category">
               <div className={"category-main"}>
-                <Button variant={"contained"} color={"secondary"}>
+                <Button variant={"contained"} 
+               color={ productSearch.productCollection === ProductCollection.OTHER
+                  ?  "primary"
+                  : "secondary"
+              }
+                onClick={() => searchCollectionHandler(ProductCollection.OTHER)} >
                   Other
                 </Button>
-                <Button variant={"contained"} color={"secondary"}>
-                  Desert
+                <Button 
+                variant={"contained"} 
+                color={ productSearch.productCollection === ProductCollection.DESSERT 
+                  ?  "primary"
+                  : "secondary"
+              }
+                onClick={() => searchCollectionHandler(ProductCollection.DESSERT)}>
+                  Dessert
                 </Button>
-                <Button variant={"contained"} color={"secondary"}>
+                <Button 
+                variant={"contained"} 
+               color={ productSearch.productCollection === ProductCollection.DRINK 
+                  ?  "primary"
+                  : "secondary"
+              }
+                onClick={() => searchCollectionHandler(ProductCollection.DRINK)}>
                   drink
                 </Button>
-                <Button variant={"contained"} color={"secondary"}>
+                <Button 
+                variant={"contained"} 
+                color={"secondary"}
+                onClick={() => searchCollectionHandler(ProductCollection.SALAD)}>
                   salad
                 </Button>
-                <Button variant={"contained"} color={"primary"}>
+                <Button 
+                variant={"contained"} 
+                color={ productSearch.productCollection === ProductCollection.DISH 
+                  ?  "primary"
+                  : "secondary"
+              }
+                onClick={() => searchCollectionHandler(ProductCollection.DISH)}>
                   dish
                 </Button>
               </div>
@@ -130,7 +218,8 @@ useEffect (() => {
                   ? product.productVolume + "litre" 
                   : product.productSize + "size";
                   return (
-                    <Stack key={product._id} className={"product-card"}>
+                    <Stack key={product._id} className={"product-card"}
+                    onClick={() => chooseDishHandler(product._id)}>
                       <Stack
                         className={"product-img"}
                         sx={{ backgroundImage: `url(${imagePath})` }}
@@ -170,8 +259,12 @@ useEffect (() => {
                     </Stack>
                     <Stack className={"pagination-section"}>
                     <Pagination 
-                    count={3}
-                    page={1}
+                    count={products.length !== 0 
+                      ? productSearch.page +1
+                    : productSearch.page
+                  }
+
+                    page={productSearch.page}
                     renderItem={(item) => (
                         <PaginationItem
                         components={{
@@ -182,6 +275,7 @@ useEffect (() => {
                         color={"secondary"}
                         />
                     )}
+                    onChange={paginationHandler}
                     />
                 </Stack>
                 </Stack>
