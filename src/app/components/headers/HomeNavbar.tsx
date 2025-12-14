@@ -3,11 +3,15 @@ import { Box, Button, Container, Stack } from "@mui/material";
 import { NavLink } from "react-router-dom";
 import Basket from "./Basket";
 import React, { useEffect, useState } from "react";
+import { CartItem } from "../../../lib/types/search";
+
+interface HomeNavbarProps {
+  cartItems: CartItem[];}
 
 
-
-
- export default function HomeNavbar() {
+ export default function HomeNavbar(props: HomeNavbarProps) {
+  const { cartItems } = props;
+  
     const authMemeber = null;
     
 
@@ -73,7 +77,7 @@ import React, { useEffect, useState } from "react";
                 </NavLink>
             </Box>
             {/* BaSKET */}
-            <Basket />
+            <Basket  cartItems={cartItems}/>
 
             {!authMemeber ? (
                 <Box>

@@ -1,8 +1,14 @@
 import { Box, Button, Container, Stack } from "@mui/material";
 import { NavLink } from "react-router-dom";
 import Basket from "./Basket";
+import { CartItem } from "../../../lib/types/search";
 
-  export default function OtherNavbar() {
+interface OtherNavbarProps {
+  cartItems: CartItem[];
+}
+
+  export default function OtherNavbar(props: OtherNavbarProps) {
+    const { cartItems } = props
     const authMemeber = null
     return  <div className="other-navbar"> 
     <Container className="navbar-container">
@@ -45,8 +51,7 @@ import Basket from "./Basket";
                 Help
                 </NavLink>
             </Box>
-            {/* BaSKET */}
-            <Basket />
+            <Basket  cartItems={cartItems} />
 
             {!authMemeber ? (
                 <Box>
