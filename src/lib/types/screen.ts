@@ -4,11 +4,13 @@
  /** REACT APP STATE **/
 
 import { Member } from "./member";
+import { Order } from "./order";
 import { Product } from "./product";
 
  export interface AppRootState {
     homePage: HomePageState;
     productsPage: ProductsPageStatte;
+    ordersPage: OrdersPageState;
  }  
 
 
@@ -30,3 +32,8 @@ export interface ProductsPageStatte {
 
 
   /** ORDERS PAGE **/
+  export interface OrdersPageState {
+   pausedOrders: Order[];
+   processOrder: Order[];
+   finishedOrders: Order[];
+  }
