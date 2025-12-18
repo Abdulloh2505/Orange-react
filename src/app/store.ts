@@ -11,7 +11,7 @@ export const store = configureStore({
   reducer: {
     homePage: HomePageReducer,
     productsPage: ProductsPageReducer,
-    OrdersPage: OrdersPageReducer
+    ordersPage: OrdersPageReducer
   },
 });//
 

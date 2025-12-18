@@ -5,16 +5,16 @@
   const selectOrdersPage = (state: AppRootState) => state.ordersPage;
  
  
-  export const retrievePopularDishes = createSelector(
+  export const retrievePausedOrders = createSelector(
      selectOrdersPage , 
-     (OrdersPage) => OrdersPage. pausedOrders  );
+     (OrdersPage) => OrdersPage.pausedOrders  );
  
     
-  export const retrieveNewDishes = createSelector(
+  export const retrieveProcessOrders = createSelector(
      selectOrdersPage , 
      (OrdersPage) =>OrdersPage.processOrder  );
  
      
-  export const retrieveTopUsers = createSelector(
+  export const retrieveFinishedOrders = createSelector(
      selectOrdersPage , 
      (OrdersPage) =>OrdersPage.finishedOrders );
