@@ -33,7 +33,7 @@ export interface ProductsPageStatte {
 
   /** ORDERS PAGE **/
   export interface OrdersPageState {
+   processOrders: Order[];
    pausedOrders: Order[];
-   processOrder: Order[];
    finishedOrders: Order[];
   }

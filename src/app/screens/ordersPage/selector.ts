@@ -12,7 +12,7 @@
     
   export const retrieveProcessOrders = createSelector(
      selectOrdersPage , 
-     (OrdersPage) =>OrdersPage.processOrder  );
+     (OrdersPage) =>OrdersPage.processOrders  );
  
      
   export const retrieveFinishedOrders = createSelector(

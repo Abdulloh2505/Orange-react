@@ -9,7 +9,7 @@ import ProcessOrders from "./ProcessOrders";
 import FinishedOrders from "./FinishedOrders";
 import { useDispatch } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
-import { setPausedOrders, setProcessOrder, setFinishedOrders} from "./slice";
+import { setPausedOrders, setProcessOrders, setFinishedOrders} from "./slice";
 import "../../../css/order.css";
 import { Order, OrderInquiry } from "../../../lib/types/order";
 import { OrderStatus } from "../../../lib/enums/order.enum";
@@ -20,7 +20,7 @@ import OrderService from "../../services/OrderService";
 /**  REDUX SLICE & SELECTOR */
 const actionDispatch = (dispatch: Dispatch) => ({
   setPausedOrders: (data: Order []) => dispatch(setPausedOrders(data)),
-  setProcessOrder: (data:  Order []) => dispatch(setProcessOrder(data)),
+  setProcessOrder: (data:  Order []) => dispatch(setProcessOrders(data)),
   setFinishedOrders: (data:  Order []) => dispatch(setFinishedOrders(data))
 });
 

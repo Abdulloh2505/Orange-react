@@ -5,7 +5,7 @@
  
   const initialState: OrdersPageState = {
      pausedOrders: [],
-     processOrder: [],
+     processOrders: [],
      finishedOrders: [],
   };
  
@@ -16,8 +16,8 @@
          setPausedOrders: (state, action ) => {
          state.pausedOrders = action.payload;
          },
-         setProcessOrder: (state, action ) => {
-         state.processOrder = action.payload;
+         setProcessOrders: (state, action ) => {
+         state.processOrders = action.payload;
          },
          setFinishedOrders: (state, action ) => {
          state.finishedOrders= action.payload;
@@ -25,7 +25,7 @@
      },
   });
  
-  export const {setPausedOrders, setProcessOrder, setFinishedOrders} =
+  export const {setPausedOrders, setProcessOrders, setFinishedOrders} =
   ordersPageSlice.actions;
  
  
