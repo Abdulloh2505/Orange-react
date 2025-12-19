@@ -15,6 +15,7 @@ import { Order, OrderInquiry } from "../../../lib/types/order";
 import { OrderStatus } from "../../../lib/enums/order.enum";
 import OrderService from "../../services/OrderService";
 import { useGlobals } from "../../hooks/useGlobals";
+import { useHistory } from "react-router-dom";
 
 
 
@@ -29,8 +30,9 @@ const actionDispatch = (dispatch: Dispatch) => ({
  export default function OrdersPage() {
   const {setPausedOrders, setProcessOrder, setFinishedOrders} = 
   actionDispatch(useDispatch())
-  const {orderBuilder} = useGlobals();
-  const [value, setValue] = useState("1");
+  const {orderBuilder, authMember} = useGlobals();
+  const history = useHistory();
+    const [value, setValue] = useState("1");
   const [orderInquiry, setOrderInquiry] = useState<OrderInquiry>({
     page: 1,
     limit: 5,
@@ -61,6 +63,7 @@ order.getMyOrders({...orderInquiry, orderStatus: OrderStatus.PROCESS})
     setValue(newValue);
   };
 
+   if(!authMember) history.push("/");
   return (
     <div className={"order-page"}>
       <Container className="order-container">
