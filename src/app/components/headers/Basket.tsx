@@ -24,7 +24,7 @@ interface BasketProps {
 
 export default function Basket(props: BasketProps) {
   const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = props
-  const{ authMember} = useGlobals();
+  const{ authMember, setOrderBuilder} = useGlobals();
   const history = useHistory();
   const itemsPrice: number = cartItems.reduce(
     (a: number, c: CartItem) => a+ c.quantity * c.price, 
@@ -53,7 +53,7 @@ const totalPrice =( itemsPrice + shippingConst).toFixed(1)
       await order.createOrder(cartItems);
       onDeleteAll();
 
-       /**  REFRESH via  CONTEXT  **/
+ setOrderBuilder(new Date());
 
       history.push("/orders");
 

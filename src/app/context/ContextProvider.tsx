@@ -17,10 +17,10 @@ import { Member } from "../../lib/types/member";
         ? JSON.parse(localStorage.getItem("memberData") as string )
         : null
     );
-
+    const [orderBuilder, setOrderBuilder] = useState<Date>(new Date());
     console.log("=== verify ===");
 
-    return (< GlobalContext.Provider value={{authMember, setAuthMember}}>
+    return (< GlobalContext.Provider value={{authMember, setAuthMember, orderBuilder, setOrderBuilder}}>
         {children}
         </GlobalContext.Provider>
     );
