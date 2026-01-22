@@ -45,7 +45,7 @@ const [productSearch, setProductSearch] = useState<ProductInquiry>({
   page: 1,
   limit: 8,
   order: "createdAt",
-  productCollection: ProductCollection.DISH,
+  productCollection: ProductCollection.COFFEE,
  search: "",
 });
 const [searchText, setSearchText] = useState<string>("");
@@ -104,7 +104,7 @@ const chooseDishHandler = (id: string) => {
       <Container>
         <Stack flexDirection={"column"} alignItems={"center"}>
           <Stack className="avatar-big-box">
-            <Box className="category-title">Burak Restaurant</Box>
+            <Box className="category-title">ORANGE CAFE</Box>
             <Box className="search-box">
               <input
                 type={"search"}
@@ -197,17 +197,17 @@ const chooseDishHandler = (id: string) => {
                 <Button 
                 variant={"contained"} 
                 color={"secondary"}
-                onClick={() => searchCollectionHandler(ProductCollection.SALAD)}>
-                  salad
+                onClick={() => searchCollectionHandler(ProductCollection.TEA)}>
+                  TEA
                 </Button>
                 <Button 
                 variant={"contained"} 
-                color={ productSearch.productCollection === ProductCollection.DISH 
+                color={ productSearch.productCollection === ProductCollection.COFFEE 
                   ?  "primary"
                   : "secondary"
               }
-                onClick={() => searchCollectionHandler(ProductCollection.DISH)}>
-                  dish
+                onClick={() => searchCollectionHandler(ProductCollection.COFFEE)}>
+                  COFFEE
                 </Button>
               </div>
             </Stack>

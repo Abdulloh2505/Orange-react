@@ -12,7 +12,7 @@
         playsInline
         data-video-media=""
       >
-        <source src="video/burak-ads.mp4" type="video/mp4" />
+        <source src="video/burak-ad.mp4" type="video/mp4" />
       </video>
     </div>
   );

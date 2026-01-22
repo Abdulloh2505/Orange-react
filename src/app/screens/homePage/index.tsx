@@ -42,7 +42,7 @@ useEffect(() => {
     page: 1,
     limit: 4,
     order: "productViews",
-    productCollection: ProductCollection.DISH,
+    productCollection: ProductCollection.COFFEE,
   })
   .then(data => {
     setPopularDishes(data);
@@ -53,7 +53,7 @@ useEffect(() => {
     page: 1,
     limit: 4,
     order: "createdAt",
-    productCollection: ProductCollection.DISH,
+    productCollection: ProductCollection.COFFEE,
   })
   .then(data => {
     setNewDishes(data);

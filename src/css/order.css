@@ -1,7 +1,12 @@
 .order-page {
   width: 100%;
   height: auto;
-  background: #f8f8ff;
+   background: linear-gradient(
+    270deg,
+    #000000, /* dark coffee */
+    #1c0f0b, /* espresso */
+    #34231d, /* latte */
+    #a1887f);
   display: flex;
 }
 
@@ -33,7 +38,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: #f8f8ff;
+  background: #259306;
   box-shadow: -13px 16px 4px rgba(0, 0, 0, 0.25), inset 0px -3px 20px 11px #18177033;
   border-radius: 16px;
   margin-bottom: 25px;
@@ -41,7 +46,7 @@
 
 .order-page .order-right .order-info-box .liner {
   width: 100%;
-  border: 1px solid #a1a1a1;
+  border: 1px solid #1b1717;
   margin-top: 40px;
   margin-bottom: 8px;
 }
@@ -105,20 +110,20 @@
   margin-bottom: 10px;
   width: 100%;
   height: 40px;
-  background: #f5f5f5;
+  background: #ffffff;
   border-radius: 10px;
   font-family: 'Nunito';
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
   line-height: 22px;
-  border: 0.5px solid #b3a6a6;
+  border: 0.5px solid #000000;
   letter-spacing: -0.02em;
-  color: #434141;
+  color: #000000;
 }
 
 .order-page .order-right .card-input .MuiOutlinedInput-input::placeholder {
-  color: #999;
+  color: #000000;
   height: 40px;
   opacity: 1;
   font-size: 15px;
@@ -134,14 +139,14 @@
   padding: 10px;
   width: 49%;
   height: 40px;
-  background: #f5f5f5;
+  background: #126bc5;
   border-radius: 10px;
   font-family: 'Nunito';
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
   line-height: 22px;
-  border: 0.5px solid #b3a6a6;
+  border: 0.5px solid #c52727;
   letter-spacing: -0.02em;
   color: #434141;
 }
@@ -153,7 +158,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: #f8f8ff;
+  background: #2aa913;
   box-shadow: -13px 16px 4px rgba(0, 0, 0, 0.25), inset 0px -3px 20px 11px #18177033;
   border-radius: 16px;
   margin-bottom: 25px;

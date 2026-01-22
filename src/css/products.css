@@ -10,8 +10,13 @@
 .products-page .products {
   width: 100%;
   height: auto;
-  background: #f8f8ff;
-  margin-top: 88px;
+  background: linear-gradient(
+    270deg,
+    #000000, /* dark coffee */
+    #1c0f0b, /* espresso */
+    #34231d, /* latte */
+    #a1887f);
+  margin-top: px;
 }
 
 .products-page .products .avatar-big-box {

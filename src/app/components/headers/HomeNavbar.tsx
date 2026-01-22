@@ -164,8 +164,8 @@ interface HomeNavbarProps {
         </Stack>
         <Stack className={"header-frame"}>
             <Stack className={"detail"}>
-                <Box className={"head-main-txt"}>World's Most Delicious Cousine</Box>
-                 <Box className={"wel-txt"}>The Choice, not just a choice</Box>
+                <Box className={"head-main-txt"}>Best Cafe Experience in Korea.</Box>
+                 <Box className={"wel-txt"}>"Buy 6, Get the 7th FREE!"</Box>
                   <Box className={"service-txt"}>24 hours service</Box>
                    <Box className={"signup"}>
                     {!authMember ? (
@@ -181,8 +181,18 @@ interface HomeNavbarProps {
                   
 
             </Stack>
-            <Box className={"logo-frame"}> 
-                <div className={"logo-img"}></div></Box>
+            <Box className={"logo-frame"}> <h1 style={{ color: '#FF8C00',
+  fontSize: '48px',
+  fontWeight: 'bold',
+  textShadow: '2px 2px 4px rgba(0,0,0,0.3)' }}> 🍊ORANGE CAFE TESTING
+            </h1>
+            <h2 style={{ color: '#FF8C00',
+  fontSize: '48px',
+  fontWeight: 'bold',
+  textShadow: '2px 2px 4px rgba(0,0,0,0.3)' }}>Enjoy the Moment in the Life</h2>
+            
+                <div  className={"logo-img"}>
+                    </div></Box>
         </Stack>
     </Container>
     </div>

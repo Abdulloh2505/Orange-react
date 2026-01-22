@@ -10,7 +10,7 @@
 
    width: 100%;
    height: 236px;
-   background-color:#343434;
+   background-color:#444242;
  }
 
   .homepage .static-frame .info {
@@ -38,7 +38,7 @@
    font-style: normal;
    font-weight: 600;
    line-height: 80px;
-   color: #d7b686;
+   color: #93501e;
  }
   .homepage .static-frame .info .static-box .static-text {
    text-align: center;
@@ -47,7 +47,7 @@
    font-style: normal;
    font-weight: 500;
    line-height: 30px;
-   color: #d7b586;
+   color: #bf7104;
  }
  
 
@@ -58,7 +58,13 @@
    width: 100%;
    height: 580px;
   display: flex;
-  background: #f8f8ff;
+  background: linear-gradient(
+    270deg,
+    #000000, /* dark coffee */
+    #1c0f0b, /* espresso */
+    #34231d, /* latte */
+    #a1887f
+  );
    }
 
     .homepage .popular-dishes-frame .popular-section {
@@ -78,7 +84,7 @@
     font-weight: 600;
     line-height: normal;
     letter-spacing: 1.44px;
-    color: #000;
+    color: #01fcd7;
     }
 
 
@@ -130,7 +136,13 @@
 .homepage .new-products-frame {
   width: 100%;
   height: 605px;
-  background: #f8f8ff;
+  background: linear-gradient(
+    270deg,
+   #000000, /* dark coffee */
+    #1c0f0b, /* espresso */
+    #34231d, /* latte */
+    #a1887f  /* caramel */
+  );
   display: flex;
 }
 
@@ -147,6 +159,7 @@
   font-weight: 700;
   font-size: 36px;
   line-height: 43px;
+  color: #01fcd7;
 }
 
 .homepage .new-products-frame .main .cards-frame {
@@ -180,7 +193,7 @@
    font-weight: 600;
    font-size: 12px;
    line-height: 21px;
-   color: #f8f8ff;
+   color: #000000;
 }
 .homepage .new-products-frame .product-detail {
   width: auto;
@@ -189,8 +202,8 @@
   justify-content: center;
   margin-top: 12px;
   border-top: 1px solid;
-  border-color: #f8f8ff;
-  background-color: #fafbfb;
+  border-color: #000000;
+  background-color: #f1e1e1;
 }
 
 .homepage .new-products-frame .product-detail .info {
@@ -208,7 +221,7 @@
 
 
 .homepage .new-products-frame .product-detail .price {
-  margin-left: 10px;
+  margin-left: 50px;
   width: 20px;
   font-weight: 500;
 }
@@ -217,7 +230,7 @@
 .homepage .new-products-frame .product-detail .divider {
    margin: 0 10px 0 10px;
    width: 2px;
-   background-color: #d9d9d9;
+   background-color: #030303;
 
 }
 .homepage .new-products-frame .product-detail .views {
@@ -266,7 +279,13 @@
 .homepage .active-users-frame {
   width: 100%;
   height: auto;
-  background-color: #f8f8ff;
+ background: linear-gradient(
+    270deg,
+   #000000, /* dark coffee */
+    #1c0f0b, /* espresso */
+    #34231d, /* latte */
+    #a1887f  /* caramel */
+  );
   display: flex;
 }
 
@@ -281,7 +300,7 @@
   font-family: "Roboto Serif";
   font-size: 36px;
   font-weight: 600;
-  color: #000;
+  color: #07edc7;
   text-align: center;
 }
 
@@ -314,7 +333,7 @@
 
 .homepage .active-users-frame .no-data {
   font-size: 20px;
-  color: #999;
+  color: #000000;
   text-align: center;
   margin-top: 20px;
 }
@@ -323,7 +342,13 @@
 .homepage .events-frame {
   width: 100%;
   height: 745px;
-  background: #f8f8ff;
+  background: linear-gradient(
+    270deg,
+    #000000, /* dark coffee */
+    #1c0f0b, /* espresso */
+    #34231d, /* latte */
+    #a1887f  /* caramel */
+  );
   display: flex;
 }
 
@@ -334,6 +359,7 @@
   font-size: 36px;
   line-height: 43px;
   padding-top: 20px;
+  color: #07edc7;
 }
 
 .homepage .events-frame .events-main {
@@ -404,8 +430,8 @@
   width: 90%;
   height: auto;
   bottom: 5px;
-  background: #f8f8ff;
-  box-shadow: 0px 40px 30px rgba(25, 25, 46, 0.04);
+  background: #05e3d1;
+  box-shadow: 0px 40px 30px rgba(0, 0, 0, 0.04);
   border-radius: 8px;
 }
 
@@ -497,11 +523,11 @@
   height: 8px;
   text-align: center;
   opacity: 1;
-  background: #f8f8ff;
+  background: #1d1da6;
   border-radius: 50%;
 }
 
 .homepage .events-frame .swiper-pagination-bullet-active {
-  background: #343434;
+  background: #ebe3e3;
   border-radius: 50%;
 }
